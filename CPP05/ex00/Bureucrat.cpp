@@ -18,9 +18,9 @@ Bureucrat::Bureucrat() : _name(""), _grade(1) {}
 
 Bureucrat::Bureucrat(std::string name, int grade) : _name(name), _grade(grade) {
   if (grade < 1)
-    throw Bureucrat::GradeToLowException();
-  if (grade > 150)
     throw Bureucrat::GradeToHighException();
+  if (grade > 150)
+    throw Bureucrat::GradeToLowException();
 }
 
 Bureucrat &Bureucrat::operator=(const Bureucrat &other) {
@@ -36,15 +36,15 @@ std::string Bureucrat::getName() const { return _name; }
 int Bureucrat::getGrade() const { return _grade; }
 
 void Bureucrat::incrementGrade() {
-  if (_grade > 150)
+  if (_grade <= 1)
     throw Bureucrat::GradeToHighException();
-  _grade++;
+  _grade--;
 }
 
 void Bureucrat::decrementGrade() {
-  if (_grade < 1)
+  if (_grade >= 150)
     throw Bureucrat::GradeToLowException();
-  _grade--;
+  _grade++;
 }
 
 const char *Bureucrat::GradeToHighException::what() const throw() {
