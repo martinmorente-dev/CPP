@@ -6,7 +6,7 @@
 /*   By: mmorente <mmorente@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 13:16:11 by mmorente          #+#    #+#             */
-/*   Updated: 2026/12/26 18:48:22 by mmorente         ###   ########.fr       */
+/*   Updated: 2026/12/26 19:53:45 by mmorente         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,18 @@ int Aform::getGradeToSign(void) const { return _grade_sign; }
 
 int Aform::getGradeToExecute(void) const { return _grade_ex; }
 
+const char *Aform::AFormNotSignedException::what() const throw()
+{
+  return "Form is not signed";
+}
+
 void  Aform::execute(Bureucrat const &executor)
 {
-  if ()
+  if (!_signed)
+    throw AFormNotSignedException();
+  if (executor.getGrade() > _grade_ex)
+    throw Aform::GradeToHighException();
+  this->actionForm(executor);
 }
 
 std::ostream &operator<<(std::ostream &o, const Aform &f)

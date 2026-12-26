@@ -6,7 +6,7 @@
 /*   By: mmorente <mmorente@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 12:42:47 by mmorente          #+#    #+#             */
-/*   Updated: 2026/12/26 18:44:33 by mmorente         ###   ########.fr       */
+/*   Updated: 2026/12/26 19:24:58 by mmorente         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,12 @@ class Aform
     class GradeToHighException : public Bureucrat::GradeToHighException {};
 
     class GradeToLowException : public Bureucrat::GradeToLowException {};
+
+    class AFormNotSignedException : public std::exception
+    {
+      public:
+        const char *what() const throw();
+    };
 
     // Member functions
     void          beSigned(Bureucrat const &b);

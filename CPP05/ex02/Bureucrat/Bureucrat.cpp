@@ -6,13 +6,13 @@
 /*   By: mmorente <mmorente@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 12:15:05 by mmorente          #+#    #+#             */
-/*   Updated: 2026/12/26 18:49:25 by mmorente         ###   ########.fr       */
+/*   Updated: 2026/12/26 19:08:23 by mmorente         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../main.hpp"
 #include "./Bureucrat.hpp"
 #include "../AForm/AForm.hpp"
+#include "../main.hpp"
 
 Bureucrat::Bureucrat() : _name(""), _grade(1) {}
 
@@ -36,7 +36,7 @@ std::string Bureucrat::getName() const { return _name; }
 int Bureucrat::getGrade() const { return _grade; }
 
 void Bureucrat::incrementGrade() {
-  if (_grade <= 1 )
+  if (_grade <= 1)
     throw Bureucrat::GradeToHighException();
   _grade--;
 }
@@ -47,18 +47,16 @@ void Bureucrat::decrementGrade() {
   _grade++;
 }
 
-void Bureucrat::signForm(Aform &form)
+void Bureucrat::signForm(AForm &form)
 {
-	try
-	{
-		form.beSigned(*this);
-		std::cout << _name << " signed " << form.getName() << std::endl;
-	}
-	catch (const std::exception &e)
-	{
-		std::cout << _name << " couldn't sign " << form.getName()
-				  << " because " << e.what() << std::endl;
-	}
+  try
+  {
+    form.beSigned(*this);
+    std::cout << _name << " signed " << form.getName() << std::endl;
+  } catch (const std::exception &e) {
+    std::cout << _name << " couldn't sign " << form.getName() << " because "
+              << e.what() << std::endl;
+  }
 }
 
 const char *Bureucrat::GradeToHighException::what() const throw() {
