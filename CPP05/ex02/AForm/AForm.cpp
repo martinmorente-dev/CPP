@@ -6,7 +6,7 @@
 /*   By: mmorente <mmorente@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 13:16:11 by mmorente          #+#    #+#             */
-/*   Updated: 2026/12/26 19:53:45 by mmorente         ###   ########.fr       */
+/*   Updated: 2026/12/27 13:02:48 by mmorente         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ Aform &Aform::operator=(const Aform &other)
 		_signed = other._signed;
 	return *this;
 }
-
 
 // Member functions
 void Aform::beSigned(Bureucrat const &b)

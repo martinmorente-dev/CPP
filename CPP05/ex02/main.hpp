@@ -6,7 +6,7 @@
 /*   By: mmorente <mmorente@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 12:22:38 by mmorente          #+#    #+#             */
-/*   Updated: 2026/12/26 12:36:45 by mmorente         ###   ########.fr       */
+/*   Updated: 2026/12/27 13:59:10 by mmorente         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,5 +17,8 @@
 #include <iostream>
 #include <ostream>
 #include <string>
+#include <fstream>
+#include <cstdlib>
+#include <ctime>
 
 #endif

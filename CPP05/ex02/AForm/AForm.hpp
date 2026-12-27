@@ -6,7 +6,7 @@
 /*   By: mmorente <mmorente@student.42malaga.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 12:42:47 by mmorente          #+#    #+#             */
-/*   Updated: 2026/12/26 19:24:58 by mmorente         ###   ########.fr       */
+/*   Updated: 2026/12/27 13:20:08 by mmorente         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ class Aform
     Aform(void);
     Aform(std::string name, int grade_sign, int grade_ex);
     Aform &operator=(const Aform &other);
-    virtual ~Aform(void) = 0;
+    virtual ~Aform(void);
 
     // Exceptions
     class GradeToHighException : public Bureucrat::GradeToHighException {};
